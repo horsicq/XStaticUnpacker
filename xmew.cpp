@@ -474,7 +474,7 @@ QByteArray XMEW::_buildPE(const QByteArray &baBuf, const QList<SECT> &listSectio
         const SECT &u = listSections.at(i);
         quint32 nRsz = mewAlign(u.rsz, 0x1000);
         char szName[9];
-        snprintf(szName, sizeof(szName), ".clam%.2d", i + 1);
+        snprintf(szName, sizeof(szName), ".clam%.2u", static_cast<unsigned>(i + 1) % 1000);
         memcpy(sec, szName, qMin<size_t>(8, strlen(szName)));
         _write_uint32(sec + 8, u.vsz ? u.vsz : u.rsz);
         _write_uint32(sec + 12, u.rva);

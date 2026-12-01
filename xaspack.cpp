@@ -610,7 +610,7 @@ QByteArray XASPACK::_buildPE(const QByteArray &baImage, const QList<XPE_DEF::IMA
         quint32 nVsz = s.Misc.VirtualSize;
         quint32 nRsz = aspAlign(nVsz, 0x200);
         char szName[9];
-        snprintf(szName, sizeof(szName), ".clam%.2d", i + 1);
+        snprintf(szName, sizeof(szName), ".clam%.2u", static_cast<unsigned>(i + 1) % 1000);
         memcpy(sec, szName, qMin<size_t>(8, strlen(szName)));
         _write_uint32(sec + 8, nVsz);
         _write_uint32(sec + 12, s.VirtualAddress);

@@ -816,7 +816,7 @@ QByteArray XPETITE::_buildPE(const QByteArray &baBuf, const QList<USECT> &listOu
         const USECT &u = listOut.at(i);
         quint32 nRsz = petAlign(u.rsz, 0x200);
         char szName[9];
-        snprintf(szName, sizeof(szName), ".clam%.2d", i + 1);
+        snprintf(szName, sizeof(szName), ".clam%.2u", static_cast<unsigned>(i + 1) % 1000);
         memcpy(sec, szName, qMin<size_t>(8, strlen(szName)));
         _write_uint32(sec + 8, u.vsz ? u.vsz : u.rsz);
         _write_uint32(sec + 12, u.rva);

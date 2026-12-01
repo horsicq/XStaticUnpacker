@@ -333,7 +333,7 @@ QByteArray XFSG::_rebuildPE(const QByteArray &baBlob, const QList<SECTIONINFO> &
     for (int i = 0; i < nSects; i++) {
         const SECTIONINFO &s = listSections.at(i);
         char szName[9];
-        snprintf(szName, sizeof(szName), ".clam%.2d", i + 1);
+        snprintf(szName, sizeof(szName), ".clam%.2u", static_cast<unsigned>(i + 1) % 1000);
         memcpy(sec, szName, qMin<size_t>(8, strlen(szName)));
 
         quint32 nRsz = fsgAlign(s.nRsz, 0x200);
