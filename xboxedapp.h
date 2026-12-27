@@ -39,9 +39,7 @@ public:
     };
 
     struct UNPACK_CONTEXT {
-        UNPACK_CONTEXT() : nTotalOutput(0), pOwnerState(nullptr), nDeviceGeneration(0), nSourceSize(0), nCurrentOffset(0), nCurrentIndex(0)
-        {
-        }
+        UNPACK_CONTEXT() = default;
         ~UNPACK_CONTEXT();
 
         QList<FILE_ENTRY> listEntries;
